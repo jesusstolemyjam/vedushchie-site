@@ -127,7 +127,7 @@
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 40px;
     }
@@ -179,14 +179,14 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 60px 0;
+      padding: 50px 0;
       position: relative;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 40px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 30px;
       align-items: center;
     }
 
@@ -196,10 +196,10 @@
     }
 
     .hero-text h1 {
-      font-size: 3.2rem;
+      font-size: 3.1rem;
       font-weight: 600;
       line-height: 1.15;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       letter-spacing: -0.6px;
     }
 
@@ -208,11 +208,11 @@
     }
 
     .hero-text .subtitle {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 400;
       color: #5c5c5c;
-      margin-bottom: 36px;
-      max-width: 420px;
+      margin-bottom: 32px;
+      max-width: 400px;
       line-height: 1.7;
     }
 
@@ -248,20 +248,20 @@
 
     .hero-photo {
       width: 100%;
-      max-width: 480px;
+      max-width: 560px;
       aspect-ratio: 3/4;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       margin-left: auto;
       position: relative;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.13);
+      box-shadow: 0 35px 70px rgba(0,0,0,0.14);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
       z-index: 1;
     }
 
     .hero-photo:hover {
       transform: translateY(-10px);
-      box-shadow: 0 40px 70px rgba(0,0,0,0.17);
+      box-shadow: 0 45px 80px rgba(0,0,0,0.18);
     }
 
     .hero-photo img {
@@ -309,25 +309,25 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
       align-items: center;
     }
 
     .about-photo {
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       aspect-ratio: 1/1.15;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
       position: relative;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
     }
 
     .about-photo:hover {
       transform: translateY(-8px);
-      box-shadow: 0 35px 60px rgba(0,0,0,0.14);
+      box-shadow: 0 40px 70px rgba(0,0,0,0.15);
     }
 
     .about-photo img {
@@ -340,7 +340,7 @@
     }
 
     .about-photo:hover img {
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
     .about-text h3 {
@@ -610,6 +610,14 @@
       .prices-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .hero-photo {
+        max-width: 480px;
+      }
+
+      .about-photo {
+        max-width: 440px;
+      }
     }
 
     @media (max-width: 900px) {
@@ -638,12 +646,12 @@
       }
 
       .hero-photo {
-        max-width: 360px;
+        max-width: 400px;
         margin: 0 auto;
       }
 
       .about-photo {
-        max-width: 360px;
+        max-width: 400px;
         margin: 0 auto;
       }
 
