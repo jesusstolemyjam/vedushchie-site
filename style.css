@@ -1,0 +1,992 @@
+
+/* =========================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================= */
+
+:root {
+    --dark: #17191d;
+    --dark-soft: #22252b;
+    --cream: #f4efe7;
+    --white: #ffffff;
+    --accent: #e95c45;
+    --gold: #d9c6a5;
+    --gray: #777777;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 110px 0;
+}
+
+
+/* =========================
+   ШАПКА
+========================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(244, 239, 231, 0.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.header-inner {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.navigation a {
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--accent);
+}
+
+.header-button {
+    padding: 13px 22px;
+    border-radius: 50px;
+    background: var(--dark);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.header-button:hover {
+    background: var(--accent);
+}
+
+
+/* =========================
+   КНОПКИ
+========================= */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 17px 26px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.button-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.button-primary:hover {
+    background: #d44731;
+    transform: translateY(-3px);
+}
+
+.button-outline {
+    border-color: rgba(23,25,29,0.25);
+    color: var(--dark);
+}
+
+.button-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.button-dark {
+    background: var(--dark);
+    color: white;
+    width: 100%;
+}
+
+.button-dark:hover {
+    background: var(--accent);
+}
+
+
+/* =========================
+   ГЛАВНЫЙ ЭКРАН
+========================= */
+
+.hero {
+    background: var(--cream);
+    padding: 80px 0 100px;
+    overflow: hidden;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #777;
+    margin-bottom: 28px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5.4vw, 75px);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.hero-description {
+    font-size: 21px;
+    font-weight: 800;
+    margin-top: 30px;
+    line-height: 1.4;
+}
+
+.hero-text {
+    max-width: 430px;
+    margin-top: 15px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.hero-stat {
+    display: flex;
+    gap: 50px;
+    margin-top: 55px;
+}
+
+.hero-stat div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hero-stat strong {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.hero-stat span {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 540px;
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0 20px 0 0;
+    border-radius: 190px 190px 25px 25px;
+    background:
+        linear-gradient(160deg, rgba(233,92,69,.15), transparent),
+        url("assets/marina-main.jpg") center 25% / cover,
+        #d9c6a5;
+    overflow: hidden;
+}
+
+.photo-label {
+    position: absolute;
+    left: 25px;
+    bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 17px 22px;
+    background: rgba(23,25,29,.85);
+    color: white;
+    border-radius: 12px;
+}
+
+.photo-label span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.photo-label strong {
+    font-size: 16px;
+}
+
+.hero-sticker {
+    position: absolute;
+    right: -15px;
+    top: 80px;
+    width: 120px;
+    height: 120px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    transform: rotate(12deg);
+    box-shadow: 0 15px 40px rgba(233,92,69,.3);
+}
+
+.hero-sticker span {
+    font-size: 25px;
+}
+
+
+/* =========================
+   ЗАГОЛОВКИ СЕКЦИЙ
+========================= */
+
+.section-heading {
+    margin-bottom: 55px;
+}
+
+.section-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+.section-heading h2 span {
+    color: var(--accent);
+}
+
+.section-heading > p {
+    margin-top: 17px;
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   О ВЕДУЩЕЙ
+========================= */
+
+.about {
+    background: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-photo {
+    height: 480px;
+    border-radius: 20px;
+    background:
+        url("assets/marina-about.jpg") center 25% / cover,
+        #e7d9c6;
+    overflow: hidden;
+}
+
+.photo-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(23,25,29,.4);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.about-content h3 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    letter-spacing: -1.5px;
+}
+
+.about-content p {
+    color: #777;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 17px;
+}
+
+.about-signature {
+    margin-top: 35px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+
+/* =========================
+   ПРЕИМУЩЕСТВА
+========================= */
+
+.advantages {
+    background: var(--dark);
+    color: white;
+}
+
+.advantages .section-heading h2 {
+    color: white;
+}
+
+.advantages .section-heading h2 span {
+    color: var(--gold);
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.advantage-card {
+    padding: 30px 24px;
+    background: var(--dark-soft);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: var(--radius);
+    transition: 0.3s;
+}
+
+.advantage-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+}
+
+.advantage-icon {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 35px;
+}
+
+.advantage-card h3 {
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.advantage-card p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+
+/* =========================
+   ЦЕНЫ
+========================= */
+
+.prices {
+    background: var(--cream);
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.price-card {
+    position: relative;
+    padding: 38px;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,.035);
+}
+
+.price-card-featured {
+    background: var(--dark);
+    color: white;
+    border: 2px solid var(--accent);
+}
+
+.price-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.price-duration {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.price-number {
+    font-size: 30px;
+    font-weight: 800;
+    opacity: .15;
+}
+
+.price-card h3 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.price-description {
+    margin-top: 15px;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 44px;
+}
+
+.price-amount {
+    margin-top: 30px;
+    font-size: 37px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.price-divider {
+    height: 1px;
+    background: rgba(128,128,128,.2);
+    margin: 25px 0;
+}
+
+.price-card ul {
+    list-style: none;
+    margin-bottom: 35px;
+}
+
+.price-card li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.price-card li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+.popular-label {
+    position: absolute;
+    top: -14px;
+    right: 30px;
+    padding: 8px 17px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.price-card-featured .price-description {
+    color: #aaa;
+}
+
+.price-card-featured .button-primary {
+    width: 100%;
+}
+
+
+/* =========================
+   БОНУСЫ
+========================= */
+
+.bonuses {
+    background: white;
+}
+
+.bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.bonus-card {
+    padding: 30px;
+    background: var(--cream);
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.bonus-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.bonus-icon {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.bonus-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.bonus-card p {
+    min-height: 48px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--gray);
+}
+
+.bonus-link {
+    display: block;
+    margin-top: 25px;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.bonus-note {
+    margin-top: 25px;
+    font-size: 11px;
+    color: var(--gray);
+}
+
+
+/* =========================
+   ФОТОГАЛЕРЕЯ
+========================= */
+
+.gallery {
+    background: var(--cream);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 230px 230px;
+    gap: 15px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 15px;
+    background-color: #ded2c2;
+    transition: 0.3s;
+}
+
+.gallery-item:hover {
+    transform: scale(1.015);
+}
+
+.gallery-large {
+    grid-row: span 2;
+}
+
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: rgba(23,25,29,.4);
+}
+
+
+/* =========================
+   ФИНАЛЬНЫЙ БАННЕР
+========================= */
+
+.contact-banner {
+    padding: 110px 0;
+    background: var(--dark);
+    color: white;
+    text-align: center;
+}
+
+.contact-banner-inner {
+    max-width: 800px;
+}
+
+.contact-banner h2 {
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 20px 0;
+}
+
+.contact-banner h2 span {
+    color: var(--gold);
+}
+
+.contact-banner p {
+    max-width: 550px;
+    margin: 0 auto 35px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #aaa;
+}
+
+
+/* =========================
+   ПОДВАЛ
+========================= */
+
+.footer {
+    padding: 40px 0;
+    background: #101114;
+    color: white;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.footer p {
+    font-size: 11px;
+    color: #aaa;
+}
+
+.footer-link {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.copyright {
+    font-size: 10px;
+    color: #777;
+}
+
+
+/* =========================
+   АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+========================= */
+
+@media (max-width: 950px) {
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 10px;
+    }
+
+    .hero-inner {
+        gap: 30px;
+    }
+
+    .hero-visual {
+        min-height: 430px;
+    }
+
+    .advantages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 40px;
+    }
+
+    .price-card {
+        padding: 28px;
+    }
+
+}
+
+
+/* =========================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================= */
+
+@media (max-width: 650px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .header-inner {
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 10px 0 5px;
+        gap: 22px;
+    }
+
+    .navigation a {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+
+    .header-button {
+        padding: 11px 17px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 55px 0 65px;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+        letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+        font-size: 18px;
+    }
+
+    .hero-text {
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .button {
+        padding: 15px 18px;
+        font-size: 11px;
+    }
+
+    .hero-stat {
+        gap: 35px;
+        margin-top: 35px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .hero-photo {
+        right: 12px;
+        border-radius: 150px 150px 20px 20px;
+    }
+
+    .hero-sticker {
+        width: 95px;
+        height: 95px;
+        right: -8px;
+        font-size: 9px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+        letter-spacing: -1.5px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-photo {
+        height: 380px;
+    }
+
+    .about-content h3 {
+        font-size: 29px;
+    }
+
+    .advantages-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .advantage-card {
+        padding: 22px 15px;
+    }
+
+    .advantage-icon {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .advantage-card h3 {
+        font-size: 14px;
+    }
+
+    .advantage-card p {
+        font-size: 11px;
+    }
+
+    .price-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .price-card {
+        padding: 27px 22px;
+    }
+
+    .price-card h3 {
+        font-size: 29px;
+    }
+
+    .price-amount {
+        font-size: 33px;
+    }
+
+    .bonus-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .bonus-card {
+        padding: 20px 15px;
+    }
+
+    .bonus-card h3 {
+        font-size: 14px;
+    }
+
+    .bonus-card p {
+        font-size: 11px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 160px);
+        gap: 10px;
+    }
+
+    .gallery-large {
+        grid-row: span 2;
+    }
+
+    .contact-banner {
+        padding: 75px 0;
+    }
+
+    .contact-banner h2 {
+        font-size: 37px;
+    }
+
+    .contact-banner p {
+        font-size: 12px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+
+}
