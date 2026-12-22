@@ -1,508 +1,570 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Марина — ведущая мероприятий | Краснодар</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    <title>Марина — ведущая мероприятий</title>
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f7f7f7;
+      color: #1a1a1a;
+      line-height: 1.55;
+    }
 
-    <meta name="description" content="Ведущая Марина. Организация и проведение праздников, свадеб и корпоративов. Опыт с 2003 года.">
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: rgba(247, 247, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e8e8e8;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      color: #444;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #c9a227;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      padding-top: 72px;
+      display: flex;
+      align-items: center;
+      background: #f7f7f7;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero-text h1 span {
+      color: #c9a227;
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.25rem;
+      color: #555;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: #c9a227;
+      color: #111;
+    }
+
+    .hero-photo {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 3/4;
+      background: #e5e5e5;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-left: auto;
+      position: relative;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 1.1rem;
+      background: #e8e8e8;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: #fff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: #e5e5e5;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-photo .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+    }
+
+    .about-text h3 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      color: #c9a227;
+    }
+
+    .about-text p {
+      color: #444;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 20px 12px;
+      background: #f7f7f7;
+      border-radius: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.7rem;
+      color: #c9a227;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      font-size: 0.88rem;
+      color: #666;
+    }
+
+    /* ===== BENEFITS ===== */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background: #fff;
+      padding: 32px 28px;
+      border-radius: 12px;
+      border: 1px solid #eee;
+      transition: border-color 0.2s;
+    }
+
+    .benefit-card:hover {
+      border-color: #c9a227;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: #c9a227;
+    }
+
+    .benefit-card p {
+      color: #555;
+      font-size: 0.98rem;
+    }
+
+    /* ===== PRICES ===== */
+    .prices {
+      background: #fff;
+    }
+
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      background: #f7f7f7;
+      border-radius: 14px;
+      padding: 40px 32px;
+      border: 1px solid #e8e8e8;
+      text-align: center;
+      position: relative;
+    }
+
+    .price-card.popular {
+      border-color: #c9a227;
+      background: #fff;
+    }
+
+    .price-card.popular::before {
+      content: "Рекомендуем";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #c9a227;
+      color: #111;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 18px;
+      border-radius: 20px;
+    }
+
+    .price-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #c9a227;
+      margin: 18px 0 24px;
+    }
+
+    .price-card ul {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .price-card li {
+      padding: 9px 0;
+      color: #444;
+      font-size: 0.98rem;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .price-card li:last-child {
+      border-bottom: none;
+    }
+
+    .price-card .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ===== CONTACTS ===== */
+    .contacts {
+      text-align: center;
+      background: #f7f7f7;
+    }
+
+    .contacts p {
+      color: #555;
+      max-width: 480px;
+      margin: 0 auto 36px;
+      font-size: 1.05rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .contact-links a:hover {
+      background: #c9a227;
+      color: #111;
+    }
+
+    .contact-links a.secondary {
+      background: transparent;
+      color: #1a1a1a;
+      border: 1.5px solid #1a1a1a;
+    }
+
+    .contact-links a.secondary:hover {
+      border-color: #c9a227;
+      color: #c9a227;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      border-top: 1px solid #e8e8e8;
+      background: #fff;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-text h1 {
+        font-size: 2.6rem;
+      }
+
+      .hero-photo {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<header class="header">
+  <!-- Header -->
+  <header>
     <div class="container header-inner">
-
-        <a href="#" class="logo">
-            MARINA<span>.</span>
-        </a>
-
-        <nav class="navigation">
-            <a href="#about">Обо мне</a>
-            <a href="#advantages">Преимущества</a>
-            <a href="#prices">Программы</a>
-            <a href="#bonuses">Бонусы</a>
-            <a href="#contacts">Контакты</a>
-        </nav>
-
-        <a href="https://vk.ru/prazdniksuper123"
-           target="_blank"
-           class="header-button">
-            Связаться
-        </a>
-
+      <div class="logo">МАРИНА</div>
+      <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#benefits">Что получаете</a>
+        <a href="#prices">Тарифы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
     </div>
-</header>
-
-
-<main>
-
-    <!-- ГЛАВНЫЙ ЭКРАН -->
-
-    <section class="hero">
-
-        <div class="container hero-inner">
-
-            <div class="hero-content">
-
-                <div class="eyebrow">
-                    <span class="status-dot"></span>
-                    ВЕДУЩАЯ МЕРОПРИЯТИЙ С 2003 ГОДА
-                </div>
-
-                <h1>
-                    ВАШ ПРАЗДНИК.
-                    <span>ВАШИ ЭМОЦИИ.</span>
-                    НАШЕ ШОУ.
-                </h1>
-
-                <p class="hero-description">
-                    Знайте за 2 минуты, каким может быть
-                    ваш праздник!
-                </p>
-
-                <p class="hero-text">
-                    Современные конкурсы, искренний юмор,
-                    профессиональный звук, свет и
-                    незабываемая атмосфера.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#prices" class="button button-primary">
-                        Выбрать программу
-                    </a>
-
-                    <a href="#about" class="button button-outline">
-                        Познакомиться
-                    </a>
-                </div>
-
-                <div class="hero-stat">
-                    <div>
-                        <strong>2003</strong>
-                        <span>Начало карьеры</span>
-                    </div>
-
-                    <div>
-                        <strong>20+</strong>
-                        <span>Лет опыта</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="hero-visual">
-                <div class="hero-photo">
-                    <div class="photo-label">
-                        <span>ВАШ ВЕЧЕР</span>
-                        <strong>Будет особенным.</strong>
-                    </div>
-                </div>
-
-                <div class="hero-sticker">
-                    <span>✦</span>
-                    СОЗДАЁМ<br>ЭМОЦИИ
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- О ВЕДУЩЕЙ -->
-
-    <section class="section about" id="about">
-
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="section-label">ДАВАЙТЕ ЗНАКОМИТЬСЯ</span>
-                <h2>Праздник начинается <span>с людей.</span></h2>
-            </div>
-
-            <div class="about-grid">
-
-                <div class="about-photo">
-                    <div class="photo-placeholder">
-                        ФОТО МАРИНЫ
-                    </div>
-                </div>
-
-                <div class="about-content">
-
-                    <h3>Привет! Я Марина.</h3>
-
-                    <p>
-                        С 2003 года я провожу мероприятия
-                        разного формата и масштаба.
-                    </p>
-
-                    <p>
-                        Для меня каждый праздник — это
-                        отдельная история, наполненная
-                        эмоциями, улыбками и моментами,
-                        которые хочется вспоминать.
-                    </p>
-
-                    <p>
-                        Моя задача — не просто провести
-                        программу, а создать атмосферу,
-                        в которой каждому гостю будет
-                        комфортно, весело и интересно.
-                    </p>
-
-                    <div class="about-signature">
-                        С любовью к каждому празднику!
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ПРЕИМУЩЕСТВА -->
-
-    <section class="section advantages" id="advantages">
-
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="section-label">ПОЧЕМУ МЫ?</span>
-                <h2>Всё для вашего <span>идеального вечера.</span></h2>
-            </div>
-
-            <div class="advantages-grid">
-
-                <article class="advantage-card">
-                    <div class="advantage-icon">01</div>
-                    <h3>Современные конкурсы</h3>
-                    <p>
-                        Интересные интерактивы,
-                        современный юмор и никаких пошлостей.
-                    </p>
-                </article>
-
-                <article class="advantage-card">
-                    <div class="advantage-icon">02</div>
-                    <h3>Профессиональный звук</h3>
-                    <p>
-                        Качественное оборудование
-                        и музыкальное сопровождение.
-                    </p>
-                </article>
-
-                <article class="advantage-card">
-                    <div class="advantage-icon">03</div>
-                    <h3>Свет и спецэффекты</h3>
-                    <p>
-                        Атмосферное освещение,
-                        эффектные шоу и яркие моменты.
-                    </p>
-                </article>
-
-                <article class="advantage-card">
-                    <div class="advantage-icon">04</div>
-                    <h3>Яркие эмоции</h3>
-                    <p>
-                        Позитив, искренние улыбки
-                        и воспоминания на долгие годы.
-                    </p>
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ПРОГРАММЫ И ЦЕНЫ -->
-
-    <section class="section prices" id="prices">
-
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="section-label">ВЫБИРАЙТЕ СВОЙ ФОРМАТ</span>
-                <h2>Программы <span>и стоимость.</span></h2>
-                <p>
-                    Продуманные программы для вашего
-                    незабываемого мероприятия.
-                </p>
-            </div>
-
-            <div class="price-grid">
-
-                <article class="price-card">
-
-                    <div class="price-top">
-                        <span class="price-duration">5 ЧАСОВ</span>
-                        <span class="price-number">01</span>
-                    </div>
-
-                    <h3>Праздник<br>с настроением</h3>
-
-                    <p class="price-description">
-                        Ведущая + DJ с профессиональной аппаратурой.
-                    </p>
-
-                    <div class="price-amount">
-                        60 000 ₽
-                    </div>
-
-                    <div class="price-divider"></div>
-
-                    <ul>
-                        <li>Ведущая на 5 часов</li>
-                        <li>DJ и музыкальное сопровождение</li>
-                        <li>Профессиональная аппаратура</li>
-                        <li>Современная развлекательная программа</li>
-                        <li>Выступление фокусника в подарок</li>
-                    </ul>
-
-                    <a href="https://vk.ru/prazdniksuper123"
-                       target="_blank"
-                       class="button button-dark">
-                        Выбрать программу
-                    </a>
-
-                </article>
-
-
-                <article class="price-card price-card-featured">
-
-                    <div class="popular-label">
-                        БОЛЬШЕ ЭМОЦИЙ
-                    </div>
-
-                    <div class="price-top">
-                        <span class="price-duration">6 ЧАСОВ</span>
-                        <span class="price-number">02</span>
-                    </div>
-
-                    <h3>Праздник<br>максимум</h3>
-
-                    <p class="price-description">
-                        Расширенная программа с дополнительным шоу-бонусом.
-                    </p>
-
-                    <div class="price-amount">
-                        70 000 ₽
-                    </div>
-
-                    <div class="price-divider"></div>
-
-                    <ul>
-                        <li>Ведущая на 6 часов</li>
-                        <li>DJ и музыкальное сопровождение</li>
-                        <li>Профессиональная аппаратура</li>
-                        <li>Выступление фокусника в подарок</li>
-                        <li>Дополнительный бонус на выбор</li>
-                    </ul>
-
-                    <a href="https://vk.ru/prazdniksuper123"
-                       target="_blank"
-                       class="button button-primary">
-                        Выбрать программу
-                    </a>
-
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- БОНУСЫ -->
-
-    <section class="section bonuses" id="bonuses">
-
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="section-label">ПРИЯТНЫЕ СЮРПРИЗЫ</span>
-                <h2>Бонусы, которые <span>удивляют.</span></h2>
-                <p>
-                    Выберите дополнительный эффект
-                    для своего особенного вечера.
-                </p>
-            </div>
-
-            <div class="bonus-grid">
-
-                <a href="https://vk.com/wall177719129_372"
-                   target="_blank" class="bonus-card">
-                    <span class="bonus-icon">🎩</span>
-                    <h3>Выступление фокусника</h3>
-                    <p>В подарок при заказе программы от 5 часов.</p>
-                    <span class="bonus-link">СМОТРЕТЬ ↗</span>
-                </a>
-
-                <a href="https://vk.com/wall-211531707_116"
-                   target="_blank" class="bonus-card">
-                    <span class="bonus-icon">☁️</span>
-                    <h3>Тяжёлый дым</h3>
-                    <p>Волшебный эффект для вашего первого танца.</p>
-                    <span class="bonus-link">СМОТРЕТЬ ↗</span>
-                </a>
-
-                <a href="https://vk.com/wall-211531707_82"
-                   target="_blank" class="bonus-card">
-                    <span class="bonus-icon">✨</span>
-                    <h3>Холодные фонтаны</h3>
-                    <p>Вертушка из шести холодных фонтанов.</p>
-                    <span class="bonus-link">СМОТРЕТЬ ↗</span>
-                </a>
-
-                <a href="https://vk.com/wall-211531707_119"
-                   target="_blank" class="bonus-card">
-                    <span class="bonus-icon">👑</span>
-                    <h3>Эффект Золушки</h3>
-                    <p>Сказочное превращение и эффектное появление.</p>
-                    <span class="bonus-link">СМОТРЕТЬ ↗</span>
-                </a>
-
-                <a href="https://vk.ru/wall-211531707_150"
-                   target="_blank" class="bonus-card">
-                    <span class="bonus-icon">💡</span>
-                    <h3>Профессиональный свет</h3>
-                    <p>Световые тотемы, бимы, воши и хейзер.</p>
-                    <span class="bonus-link">СМОТРЕТЬ ↗</span>
-                </a>
-
-                <a href="https://vk.ru/wall-211531707_150"
-                   target="_blank" class="bonus-card">
-                    <span class="bonus-icon">🌟</span>
-                    <h3>Подсветка зала</h3>
-                    <p>Интерьерная подсветка аплайтами.</p>
-                    <span class="bonus-link">СМОТРЕТЬ ↗</span>
-                </a>
-
-            </div>
-
-            <p class="bonus-note">
-                * Бонусы на выбор предоставляются
-                при заказе шестичасовой программы.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- ФОТОГАЛЕРЕЯ -->
-
-    <section class="section gallery" id="gallery">
-
-        <div class="container">
-
-            <div class="section-heading">
-                <span class="section-label">МОМЕНТЫ, КОТОРЫЕ ОСТАЮТСЯ</span>
-                <h2>Немного <span>нашей атмосферы.</span></h2>
-            </div>
-
-            <div class="gallery-grid">
-
-                <div class="gallery-item gallery-large">
-                    <div class="gallery-placeholder">ФОТО С МЕРОПРИЯТИЯ 01</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-placeholder">ФОТО 02</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-placeholder">ФОТО 03</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-placeholder">ФОТО 04</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-placeholder">ФОТО 05</div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ПРИЗЫВ К ДЕЙСТВИЮ -->
-
-    <section class="contact-banner">
-
-        <div class="container contact-banner-inner">
-
-            <span class="section-label">ВАШ ПРАЗДНИК НАЧИНАЕТСЯ ЗДЕСЬ</span>
-
-            <h2>
-                Давайте создадим
-                <span>что-то незабываемое!</span>
-            </h2>
-
-            <p>
-                Посмотрите, как мы работаем.
-                Если вам подходит наш формат —
-                давайте познакомимся и обсудим детали!
-            </p>
-
-            <a href="https://vk.ru/prazdniksuper123"
-               target="_blank"
-               class="button button-primary">
-                Написать Марине ↗
-            </a>
-
-        </div>
-
-    </section>
-
-</main>
-
-
-<!-- ПОДВАЛ -->
-
-<footer class="footer" id="contacts">
-
-    <div class="container footer-inner">
-
-        <a href="#" class="logo">
-            MARINA<span>.</span>
-        </a>
-
-        <p>
-            Сделаем ваш праздник ярким
-            и незабываемым!
-        </p>
-
-        <a href="https://vk.ru/prazdniksuper123"
-           target="_blank" class="footer-link">
-            ВКонтакте ↗
-        </a>
-
-        <span class="copyright">
-            © 2026. Все права защищены.
-        </span>
-
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Яркий праздник<br><span>без пошлости</span><br>и шаблонов</h1>
+        <p class="subtitle">Меня зовут Марина. С 2003 года я провожу мероприятия разного формата и масштаба. Современные конкурсы, профессиональный звук, свет и спецэффекты.</p>
+        <a href="#contacts" class="btn">Узнать свободные даты</a>
+      </div>
+      <div class="hero-photo">
+        <!-- ЗАМЕНИТЕ НА РЕАЛЬНОЕ ФОТО -->
+        <!-- <img src="images/marina-1.jpg" alt="Марина — ведущая"> -->
+        <div class="placeholder">Фото Марины (главное)</div>
+      </div>
     </div>
+  </section>
 
-</footer>
+  <!-- About -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title">Давайте знакомиться</h2>
+      <div class="about-grid">
+        <div class="about-photo">
+          <!-- ЗАМЕНИТЕ НА РЕАЛЬНОЕ ФОТО -->
+          <!-- <img src="images/marina-2.jpg" alt="Марина"> -->
+          <div class="placeholder">Фото Марины</div>
+        </div>
+        <div class="about-text">
+          <h3>Марина</h3>
+          <p>С 2003 года я провожу мероприятия разного формата и масштаба — свадьбы, юбилеи, корпоративы.</p>
+          <p>Что вы получите, если пригласите меня на свой праздник:</p>
+          <p>Современные конкурсы с юмором и без пошлости. Профессиональный звук и светомузыка. Крутые спецэффекты. Яркие эмоции и позитив.</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>с 2003</strong>
+              <span>года в профессии</span>
+            </div>
+            <div class="stat">
+              <strong>5–6 ч</strong>
+              <span>программы</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>эмоций</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section id="benefits">
+    <div class="container">
+      <h2 class="section-title">Что вы получаете</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <h3>Современные конкурсы</h3>
+          <p>С юмором и без пошлости. Гости смеются, а вы наслаждаетесь вечером.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Профессиональный звук и свет</h3>
+          <p>Качественная аппаратура, светомузыка и крутые спецэффекты.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Яркие эмоции</h3>
+          <p>Мы сделаем ваш праздник ярким и незабываемым от первой минуты до последнего танца.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Бонусы при заказе</h3>
+          <p>При 5-часовой программе — выступление фокусника. При 6 часах — бонус на выбор.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prices -->
+  <section id="prices" class="prices">
+    <div class="container">
+      <h2 class="section-title">Тарифы</h2>
+      <div class="prices-grid">
+        <div class="price-card">
+          <h3>5 часов</h3>
+          <div class="price">60 000 ₽</div>
+          <ul>
+            <li>Ведущая + диджей с аппаратурой</li>
+            <li>Музыкальная программа</li>
+            <li>Монтаж и демонтаж</li>
+            <li><strong>Бонус:</strong> выступление фокусника</li>
+          </ul>
+          <a href="tel:+79298338488" class="btn">Позвонить</a>
+        </div>
+
+        <div class="price-card popular">
+          <h3>6 часов</h3>
+          <div class="price">70 000 ₽</div>
+          <ul>
+            <li>Ведущая + диджей с аппаратурой</li>
+            <li>Музыкальная программа</li>
+            <li>Монтаж и демонтаж</li>
+            <li><strong>Бонус:</strong> выступление фокусника</li>
+            <li>+ бонус на выбор:</li>
+            <li>— тяжёлый дым на первый танец</li>
+            <li>— вертушка из 6 холодных фонтанов</li>
+            <li>— эффект «Золушки»</li>
+            <li>— профессиональный свет</li>
+            <li>— интерьерная подсветка зала</li>
+          </ul>
+          <a href="tel:+79298338488" class="btn">Позвонить</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="contacts">
+    <div class="container">
+      <h2 class="section-title">Давайте обсудим ваш праздник</h2>
+      <p>Посмотрите, как мы работаем в VK. Если формат подходит — можем созвониться и ответить на все вопросы.</p>
+      <div class="contact-links">
+        <a href="tel:+79298338488">+7 929 833-84-88</a>
+        <a href="https://vk.com/prazdniksuper123" target="_blank" class="secondary">ВКонтакте</a>
+        <a href="https://skazkakrd-prog.github.io/prazdniksuper/" target="_blank" class="secondary">Все пакеты</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © Марина · Ведущая мероприятий · Краснодар и край
+    </div>
+  </footer>
 
 </body>
 </html>
