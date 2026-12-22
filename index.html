@@ -19,8 +19,9 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: #f4f1ec;
       color: #1c1c1c;
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
+      font-weight: 400;
     }
 
     a {
@@ -28,28 +29,28 @@
       text-decoration: none;
     }
 
-    /* ===== LEFT SIDEBAR ===== */
+    /* ===== LEFT SIDEBAR (компактная) ===== */
     .sidebar {
       position: fixed;
       top: 0;
       left: 0;
-      width: 210px;
+      width: 72px;
       height: 100vh;
       background: #f4f1ec;
       border-right: 1px solid #e5e0d8;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 0 0 40px;
+      padding: 0;
     }
 
-    /* Progress line */
     .scroll-progress {
       position: absolute;
       top: 0;
       left: 0;
-      width: 3px;
+      width: 2px;
       height: 0%;
       background: #b08d57;
       transition: height 0.15s ease-out;
@@ -59,28 +60,30 @@
     .sidebar-nav {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-left: 32px;
+      gap: 28px;
+      align-items: center;
     }
 
     .sidebar-nav a {
-      font-size: 0.88rem;
-      font-weight: 500;
-      letter-spacing: 1.4px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: #9a9a9a;
-      padding: 11px 0;
+      transition: color 0.3s ease;
       position: relative;
-      transition: all 0.3s ease;
     }
 
     .sidebar-nav a::before {
       content: '';
       position: absolute;
-      left: -32px;
+      left: -14px;
       top: 50%;
       transform: translateY(-50%);
-      width: 3px;
+      width: 2px;
       height: 0;
       background: #b08d57;
       transition: height 0.3s ease;
@@ -93,15 +96,16 @@
 
     .sidebar-nav a:hover::before,
     .sidebar-nav a.active::before {
-      height: 16px;
+      height: 18px;
     }
 
     .sidebar-social {
       position: absolute;
-      bottom: 40px;
-      left: 32px;
+      bottom: 32px;
       display: flex;
-      gap: 16px;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
     }
 
     .sidebar-social a {
@@ -111,18 +115,18 @@
 
     .sidebar-social a:hover {
       color: #b08d57;
-      transform: translateY(-2px);
+      transform: scale(1.1);
     }
 
     .sidebar-social svg {
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
       fill: currentColor;
     }
 
     /* ===== MAIN ===== */
     .main {
-      margin-left: 210px;
+      margin-left: 72px;
       min-height: 100vh;
     }
 
@@ -136,7 +140,7 @@
     @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(36px);
       }
       to {
         opacity: 1;
@@ -147,7 +151,7 @@
     @keyframes scaleIn {
       from {
         opacity: 0;
-        transform: scale(0.96);
+        transform: scale(0.97);
       }
       to {
         opacity: 1;
@@ -186,11 +190,11 @@
     }
 
     .hero-text h1 {
-      font-size: 3.2rem;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 26px;
-      letter-spacing: -0.7px;
+      font-size: 3.1rem;
+      font-weight: 600;
+      line-height: 1.18;
+      margin-bottom: 24px;
+      letter-spacing: -0.6px;
     }
 
     .hero-text h1 span {
@@ -198,9 +202,10 @@
     }
 
     .hero-text .subtitle {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
+      font-weight: 400;
       color: #5c5c5c;
-      margin-bottom: 38px;
+      margin-bottom: 36px;
       max-width: 430px;
       line-height: 1.7;
     }
@@ -209,10 +214,10 @@
       display: inline-block;
       background: #1c1c1c;
       color: #fff;
-      padding: 15px 34px;
+      padding: 14px 32px;
       border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      font-weight: 500;
+      font-size: 0.93rem;
       transition: all 0.35s ease;
     }
 
@@ -259,7 +264,7 @@
       align-items: center;
       justify-content: center;
       color: #a09080;
-      font-size: 1rem;
+      font-size: 0.95rem;
       text-align: center;
     }
 
@@ -269,10 +274,10 @@
     }
 
     .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      letter-spacing: -0.4px;
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
       text-align: center;
     }
 
@@ -283,8 +288,9 @@
     .section-subtitle {
       text-align: center;
       color: #6a6a6a;
-      margin-bottom: 55px;
-      font-size: 1.05rem;
+      margin-bottom: 50px;
+      font-size: 1rem;
+      font-weight: 400;
     }
 
     /* ===== ABOUT ===== */
@@ -319,15 +325,17 @@
     }
 
     .about-text h3 {
-      font-size: 1.55rem;
-      margin-bottom: 18px;
+      font-size: 1.45rem;
+      font-weight: 500;
+      margin-bottom: 16px;
       color: #b08d57;
     }
 
     .about-text p {
       color: #4a4a4a;
-      margin-bottom: 16px;
-      font-size: 1.05rem;
+      margin-bottom: 15px;
+      font-size: 1.02rem;
+      font-weight: 400;
       line-height: 1.7;
     }
 
@@ -335,12 +343,12 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-top: 38px;
+      margin-top: 36px;
     }
 
     .stat {
       text-align: center;
-      padding: 20px 10px;
+      padding: 18px 10px;
       background: #f4f1ec;
       border-radius: 10px;
       transition: all 0.35s ease;
@@ -353,14 +361,16 @@
 
     .stat strong {
       display: block;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
+      font-weight: 600;
       color: #b08d57;
       margin-bottom: 3px;
     }
 
     .stat span {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #6a6a6a;
+      font-weight: 400;
     }
 
     /* ===== BENEFITS ===== */
@@ -372,7 +382,7 @@
 
     .benefit-card {
       background: #fff;
-      padding: 32px 28px;
+      padding: 30px 26px;
       border-radius: 12px;
       border: 1px solid #eae5dc;
       transition: all 0.4s ease;
@@ -385,14 +395,16 @@
     }
 
     .benefit-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
+      font-weight: 500;
       margin-bottom: 10px;
       color: #b08d57;
     }
 
     .benefit-card p {
       color: #555;
-      font-size: 0.97rem;
+      font-size: 0.95rem;
+      font-weight: 400;
       line-height: 1.6;
     }
 
@@ -410,7 +422,7 @@
     .price-card {
       background: #f4f1ec;
       border-radius: 14px;
-      padding: 32px 22px 28px;
+      padding: 30px 20px 26px;
       border: 1px solid #eae5dc;
       text-align: left;
       position: relative;
@@ -438,8 +450,8 @@
       transform: translateX(-50%);
       background: #b08d57;
       color: #fff;
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 500;
       padding: 4px 12px;
       border-radius: 20px;
       white-space: nowrap;
@@ -447,28 +459,29 @@
     }
 
     .price-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       margin-bottom: 6px;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .price {
-      font-size: 1.7rem;
-      font-weight: 700;
+      font-size: 1.6rem;
+      font-weight: 600;
       color: #b08d57;
-      margin: 10px 0 20px;
+      margin: 10px 0 18px;
     }
 
     .price-card ul {
       list-style: none;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       flex-grow: 1;
     }
 
     .price-card li {
-      padding: 7px 0;
+      padding: 6px 0;
       color: #444;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      font-weight: 400;
       border-bottom: 1px solid #e8e2d9;
       display: flex;
       gap: 8px;
@@ -485,15 +498,16 @@
 
     .price-card li .dot {
       color: #b08d57;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       margin-top: 4px;
     }
 
     .price-card .btn {
       width: 100%;
       text-align: center;
-      padding: 12px 16px;
-      font-size: 0.88rem;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
     }
 
     .price-card.popular .btn {
@@ -512,8 +526,9 @@
     .contacts p {
       color: #5c5c5c;
       max-width: 480px;
-      margin: 0 auto 40px;
-      font-size: 1.08rem;
+      margin: 0 auto 38px;
+      font-size: 1.05rem;
+      font-weight: 400;
       line-height: 1.7;
     }
 
@@ -530,7 +545,7 @@
       gap: 8px;
       background: #1c1c1c;
       color: #fff;
-      padding: 15px 30px;
+      padding: 14px 28px;
       border-radius: 50px;
       font-weight: 500;
       transition: all 0.35s ease;
@@ -557,10 +572,11 @@
 
     /* ===== FOOTER ===== */
     footer {
-      padding: 32px 0;
+      padding: 30px 0;
       text-align: center;
       color: #8a8a8a;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 400;
       border-top: 1px solid #e5e0d8;
       background: #fff;
     }
@@ -594,7 +610,7 @@
       }
 
       .hero-text h1 {
-        font-size: 2.5rem;
+        font-size: 2.4rem;
       }
 
       .hero-photo {
@@ -711,7 +727,6 @@
         <p class="section-subtitle animate delay-1">Видно всё — и что вы получаете, поднимаясь выше</p>
 
         <div class="prices-grid">
-          <!-- Классика -->
           <div class="price-card animate delay-1">
             <h3>Классика</h3>
             <div class="price">60 000 ₽</div>
@@ -728,7 +743,6 @@
             <a href="tel:+79298338488" class="btn btn-outline">Узнать дату</a>
           </div>
 
-          <!-- Классика+ -->
           <div class="price-card animate delay-2">
             <h3>Классика+</h3>
             <div class="price">80 000 ₽</div>
@@ -745,7 +759,6 @@
             <a href="tel:+79298338488" class="btn btn-outline">Узнать дату</a>
           </div>
 
-          <!-- Праздник Супер! -->
           <div class="price-card popular animate delay-3">
             <h3>Праздник Супер!</h3>
             <div class="price">100 000 ₽</div>
@@ -762,7 +775,6 @@
             <a href="tel:+79298338488" class="btn">Узнать дату</a>
           </div>
 
-          <!-- Премиум -->
           <div class="price-card animate delay-4">
             <h3>Премиум</h3>
             <div class="price">130 000 ₽</div>
@@ -805,7 +817,6 @@
   </div>
 
   <script>
-    // Progress bar
     const progressBar = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
@@ -814,7 +825,6 @@
       progressBar.style.height = scrollPercent + '%';
     });
 
-    // Active menu item
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.sidebar-nav a');
 
@@ -835,7 +845,6 @@
       });
     });
 
-    // Animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
