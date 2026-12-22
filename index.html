@@ -29,28 +29,27 @@
       text-decoration: none;
     }
 
-    /* ===== LEFT SIDEBAR (компактная) ===== */
+    /* ===== LEFT SIDEBAR (широкая) ===== */
     .sidebar {
       position: fixed;
       top: 0;
       left: 0;
-      width: 72px;
+      width: 200px;
       height: 100vh;
       background: #f4f1ec;
       border-right: 1px solid #e5e0d8;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 0;
+      padding: 0 0 40px;
     }
 
     .scroll-progress {
       position: absolute;
       top: 0;
       left: 0;
-      width: 2px;
+      width: 3px;
       height: 0%;
       background: #b08d57;
       transition: height 0.15s ease-out;
@@ -60,30 +59,28 @@
     .sidebar-nav {
       display: flex;
       flex-direction: column;
-      gap: 28px;
-      align-items: center;
+      gap: 8px;
+      padding-left: 28px;
     }
 
     .sidebar-nav a {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      transform: rotate(180deg);
-      font-size: 0.78rem;
+      font-size: 0.86rem;
       font-weight: 400;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: #9a9a9a;
-      transition: color 0.3s ease;
+      padding: 10px 0;
       position: relative;
+      transition: all 0.3s ease;
     }
 
     .sidebar-nav a::before {
       content: '';
       position: absolute;
-      left: -14px;
+      left: -28px;
       top: 50%;
       transform: translateY(-50%);
-      width: 2px;
+      width: 3px;
       height: 0;
       background: #b08d57;
       transition: height 0.3s ease;
@@ -96,16 +93,15 @@
 
     .sidebar-nav a:hover::before,
     .sidebar-nav a.active::before {
-      height: 18px;
+      height: 16px;
     }
 
     .sidebar-social {
       position: absolute;
-      bottom: 32px;
+      bottom: 36px;
+      left: 28px;
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      align-items: center;
+      gap: 16px;
     }
 
     .sidebar-social a {
@@ -115,18 +111,18 @@
 
     .sidebar-social a:hover {
       color: #b08d57;
-      transform: scale(1.1);
+      transform: translateY(-2px);
     }
 
     .sidebar-social svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       fill: currentColor;
     }
 
     /* ===== MAIN ===== */
     .main {
-      margin-left: 72px;
+      margin-left: 200px;
       min-height: 100vh;
     }
 
@@ -166,7 +162,7 @@
 
     .animate-scale {
       opacity: 0;
-      animation: scaleIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: scaleIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .delay-1 { animation-delay: 0.1s; }
@@ -244,12 +240,11 @@
       width: 100%;
       max-width: 400px;
       aspect-ratio: 3/4;
-      background: linear-gradient(160deg, #e8e2d9, #f0ebe3);
       border-radius: 8px;
       overflow: hidden;
       margin-left: auto;
       position: relative;
-      box-shadow: 0 25px 55px rgba(0,0,0,0.07);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.1);
       transition: transform 0.5s ease;
     }
 
@@ -257,15 +252,17 @@
       transform: translateY(-8px);
     }
 
-    .hero-photo .placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #a09080;
-      font-size: 0.95rem;
-      text-align: center;
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-photo:hover img {
+      transform: scale(1.04);
     }
 
     /* ===== SECTIONS ===== */
@@ -307,21 +304,24 @@
 
     .about-photo {
       width: 100%;
-      aspect-ratio: 1/1.1;
-      background: linear-gradient(160deg, #e8e2d9, #f0ebe3);
+      aspect-ratio: 1/1.15;
       border-radius: 8px;
-      position: relative;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.06);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+      position: relative;
     }
 
-    .about-photo .placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #a09080;
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .about-photo:hover img {
+      transform: scale(1.05);
     }
 
     .about-text h3 {
@@ -659,7 +659,7 @@
           <a href="#contacts" class="btn animate delay-2">Узнать свободные даты</a>
         </div>
         <div class="hero-photo animate-scale delay-3">
-          <div class="placeholder">Главное фото Марины</div>
+          <img src="2%20(411).jpg" alt="Марина — ведущая мероприятий">
         </div>
       </div>
     </section>
@@ -670,7 +670,7 @@
         <h2 class="section-title animate">Давайте <span>знакомиться</span></h2>
         <div class="about-grid">
           <div class="about-photo animate-scale">
-            <div class="placeholder">Фото Марины</div>
+            <img src="DSC_7277.jpg" alt="Марина">
           </div>
           <div class="about-text">
             <h3 class="animate delay-1">Марина</h3>
