@@ -34,56 +34,47 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 200px;
+      width: 180px;
       height: 100vh;
-      background: #f4f1ec;
-      border-right: 1px solid #e5e0d8;
+      background: rgba(244, 241, 236, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(0,0,0,0.04);
       display: flex;
       flex-direction: column;
       justify-content: center;
       z-index: 100;
-      padding: 0 0 40px;
-    }
-
-    .scroll-progress {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 3px;
-      height: 0%;
-      background: linear-gradient(to bottom, #b08d57, #d4af37);
-      transition: height 0.2s ease-out;
-      z-index: 2;
+      padding: 0;
     }
 
     .sidebar-nav {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-left: 28px;
+      gap: 6px;
+      padding-left: 22px;
     }
 
     .sidebar-nav a {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 400;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #9a9a9a;
-      padding: 10px 0;
+      color: #8a8a8a;
+      padding: 9px 0;
       position: relative;
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .sidebar-nav a::before {
       content: '';
       position: absolute;
-      left: -28px;
+      left: -22px;
       top: 50%;
       transform: translateY(-50%);
-      width: 3px;
+      width: 2px;
       height: 0;
       background: #b08d57;
-      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .sidebar-nav a:hover,
@@ -93,41 +84,41 @@
 
     .sidebar-nav a:hover::before,
     .sidebar-nav a.active::before {
-      height: 18px;
+      height: 14px;
     }
 
     .sidebar-social {
       position: absolute;
-      bottom: 36px;
-      left: 28px;
+      bottom: 32px;
+      left: 18px;
       display: flex;
-      gap: 16px;
+      gap: 14px;
     }
 
     .sidebar-social a {
       color: #8a8a8a;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .sidebar-social a:hover {
       color: #b08d57;
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     .sidebar-social svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       fill: currentColor;
     }
 
     /* ===== MAIN ===== */
     .main {
-      margin-left: 200px;
+      margin-left: 180px;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 40px;
     }
@@ -149,8 +140,8 @@
     @keyframes revealPhoto {
       from {
         opacity: 0;
-        transform: scale(1.06);
-        filter: blur(10px);
+        transform: scale(1.05);
+        filter: blur(8px);
       }
       to {
         opacity: 1;
@@ -166,7 +157,7 @@
 
     .animate-photo {
       opacity: 0;
-      animation: revealPhoto 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: revealPhoto 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .delay-1 { animation-delay: 0.15s; }
@@ -180,26 +171,20 @@
       display: flex;
       align-items: center;
       padding: 50px 0;
-      position: relative;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 30px;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
       align-items: center;
     }
 
-    .hero-text {
-      position: relative;
-      z-index: 2;
-    }
-
     .hero-text h1 {
-      font-size: 3.1rem;
+      font-size: 3.25rem;
       font-weight: 600;
       line-height: 1.15;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       letter-spacing: -0.6px;
     }
 
@@ -208,11 +193,11 @@
     }
 
     .hero-text .subtitle {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 400;
       color: #5c5c5c;
-      margin-bottom: 32px;
-      max-width: 400px;
+      margin-bottom: 36px;
+      max-width: 440px;
       line-height: 1.7;
     }
 
@@ -220,10 +205,10 @@
       display: inline-block;
       background: #1c1c1c;
       color: #fff;
-      padding: 14px 32px;
+      padding: 15px 34px;
       border-radius: 50px;
       font-weight: 500;
-      font-size: 0.93rem;
+      font-size: 0.95rem;
       transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -248,20 +233,19 @@
 
     .hero-photo {
       width: 100%;
-      max-width: 560px;
+      max-width: 520px;
       aspect-ratio: 3/4;
       border-radius: 14px;
       overflow: hidden;
       margin-left: auto;
       position: relative;
-      box-shadow: 0 35px 70px rgba(0,0,0,0.14);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.13);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
-      z-index: 1;
     }
 
     .hero-photo:hover {
       transform: translateY(-10px);
-      box-shadow: 0 45px 80px rgba(0,0,0,0.18);
+      box-shadow: 0 40px 70px rgba(0,0,0,0.17);
     }
 
     .hero-photo img {
@@ -274,7 +258,7 @@
     }
 
     .hero-photo:hover img {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     /* ===== SECTIONS ===== */
@@ -283,7 +267,7 @@
     }
 
     .section-title {
-      font-size: 1.9rem;
+      font-size: 2rem;
       font-weight: 600;
       margin-bottom: 16px;
       letter-spacing: -0.3px;
@@ -298,7 +282,7 @@
       text-align: center;
       color: #6a6a6a;
       margin-bottom: 50px;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 400;
     }
 
@@ -309,25 +293,25 @@
 
     .about-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
       align-items: center;
     }
 
     .about-photo {
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       aspect-ratio: 1/1.15;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+      box-shadow: 0 28px 55px rgba(0,0,0,0.11);
       position: relative;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
     }
 
     .about-photo:hover {
       transform: translateY(-8px);
-      box-shadow: 0 40px 70px rgba(0,0,0,0.15);
+      box-shadow: 0 38px 65px rgba(0,0,0,0.15);
     }
 
     .about-photo img {
@@ -344,7 +328,7 @@
     }
 
     .about-text h3 {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 500;
       margin-bottom: 16px;
       color: #b08d57;
@@ -352,8 +336,8 @@
 
     .about-text p {
       color: #4a4a4a;
-      margin-bottom: 15px;
-      font-size: 1.02rem;
+      margin-bottom: 16px;
+      font-size: 1.06rem;
       font-weight: 400;
       line-height: 1.7;
     }
@@ -381,14 +365,14 @@
 
     .stat strong {
       display: block;
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 600;
       color: #b08d57;
       margin-bottom: 3px;
     }
 
     .stat span {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: #6a6a6a;
       font-weight: 400;
     }
@@ -402,7 +386,7 @@
 
     .benefit-card {
       background: #fff;
-      padding: 32px 28px;
+      padding: 34px 30px;
       border-radius: 14px;
       border: 1px solid #eae5dc;
       transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -415,7 +399,7 @@
     }
 
     .benefit-card h3 {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 500;
       margin-bottom: 10px;
       color: #b08d57;
@@ -423,9 +407,9 @@
 
     .benefit-card p {
       color: #555;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 400;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* ===== PRICES ===== */
@@ -483,13 +467,13 @@
     }
 
     .price-card h3 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       margin-bottom: 6px;
       font-weight: 500;
     }
 
     .price {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 600;
       color: #b08d57;
       margin: 10px 0 18px;
@@ -504,7 +488,7 @@
     .price-card li {
       padding: 6px 0;
       color: #444;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 400;
       border-bottom: 1px solid #e8e2d9;
       display: flex;
@@ -529,8 +513,8 @@
     .price-card .btn {
       width: 100%;
       text-align: center;
-      padding: 11px 14px;
-      font-size: 0.86rem;
+      padding: 12px 14px;
+      font-size: 0.88rem;
       font-weight: 500;
     }
 
@@ -549,9 +533,9 @@
 
     .contacts p {
       color: #5c5c5c;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto 38px;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 400;
       line-height: 1.7;
     }
@@ -569,7 +553,7 @@
       gap: 8px;
       background: #1c1c1c;
       color: #fff;
-      padding: 14px 28px;
+      padding: 15px 30px;
       border-radius: 50px;
       font-weight: 500;
       transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -599,7 +583,7 @@
       padding: 30px 0;
       text-align: center;
       color: #8a8a8a;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 400;
       border-top: 1px solid #e5e0d8;
       background: #fff;
@@ -609,14 +593,6 @@
     @media (max-width: 1100px) {
       .prices-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero-photo {
-        max-width: 480px;
-      }
-
-      .about-photo {
-        max-width: 440px;
       }
     }
 
@@ -665,8 +641,6 @@
 
   <!-- Left Sidebar -->
   <aside class="sidebar">
-    <div class="scroll-progress" id="scrollProgress"></div>
-
     <nav class="sidebar-nav">
       <a href="#about">Обо мне</a>
       <a href="#benefits">Что получаете</a>
@@ -854,14 +828,6 @@
   </div>
 
   <script>
-    const progressBar = document.getElementById('scrollProgress');
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      progressBar.style.height = scrollPercent + '%';
-    });
-
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.sidebar-nav a');
 
