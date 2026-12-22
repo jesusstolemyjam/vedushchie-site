@@ -33,31 +33,43 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 220px;
+      width: 210px;
       height: 100vh;
       background: #f4f1ec;
       border-right: 1px solid #e5e0d8;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 50px 0 40px;
+      justify-content: center;
       z-index: 100;
+      padding: 0 0 40px;
+    }
+
+    /* Progress line */
+    .scroll-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0%;
+      background: #b08d57;
+      transition: height 0.15s ease-out;
+      z-index: 2;
     }
 
     .sidebar-nav {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-left: 36px;
+      gap: 6px;
+      padding-left: 32px;
     }
 
     .sidebar-nav a {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #8a8a8a;
-      padding: 10px 0;
+      color: #9a9a9a;
+      padding: 11px 0;
       position: relative;
       transition: all 0.3s ease;
     }
@@ -65,10 +77,10 @@
     .sidebar-nav a::before {
       content: '';
       position: absolute;
-      left: -36px;
+      left: -32px;
       top: 50%;
       transform: translateY(-50%);
-      width: 2px;
+      width: 3px;
       height: 0;
       background: #b08d57;
       transition: height 0.3s ease;
@@ -81,18 +93,20 @@
 
     .sidebar-nav a:hover::before,
     .sidebar-nav a.active::before {
-      height: 18px;
+      height: 16px;
     }
 
     .sidebar-social {
+      position: absolute;
+      bottom: 40px;
+      left: 32px;
       display: flex;
-      gap: 18px;
-      padding-left: 36px;
+      gap: 16px;
     }
 
     .sidebar-social a {
-      color: #7a7a7a;
-      transition: color 0.3s, transform 0.3s;
+      color: #8a8a8a;
+      transition: all 0.3s;
     }
 
     .sidebar-social a:hover {
@@ -101,19 +115,19 @@
     }
 
     .sidebar-social svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       fill: currentColor;
     }
 
-    /* ===== MAIN CONTENT ===== */
+    /* ===== MAIN ===== */
     .main {
-      margin-left: 220px;
+      margin-left: 210px;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 40px;
     }
@@ -130,11 +144,6 @@
       }
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
     @keyframes scaleIn {
       from {
         opacity: 0;
@@ -148,19 +157,18 @@
 
     .animate {
       opacity: 0;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .animate-scale {
       opacity: 0;
-      animation: scaleIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: scaleIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .delay-1 { animation-delay: 0.12s; }
-    .delay-2 { animation-delay: 0.24s; }
-    .delay-3 { animation-delay: 0.36s; }
-    .delay-4 { animation-delay: 0.48s; }
-    .delay-5 { animation-delay: 0.60s; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
 
     /* ===== HERO ===== */
     .hero {
@@ -178,11 +186,11 @@
     }
 
     .hero-text h1 {
-      font-size: 3.3rem;
+      font-size: 3.2rem;
       font-weight: 700;
       line-height: 1.15;
-      margin-bottom: 28px;
-      letter-spacing: -0.8px;
+      margin-bottom: 26px;
+      letter-spacing: -0.7px;
     }
 
     .hero-text h1 span {
@@ -190,10 +198,10 @@
     }
 
     .hero-text .subtitle {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: #5c5c5c;
-      margin-bottom: 40px;
-      max-width: 440px;
+      margin-bottom: 38px;
+      max-width: 430px;
       line-height: 1.7;
     }
 
@@ -201,30 +209,42 @@
       display: inline-block;
       background: #1c1c1c;
       color: #fff;
-      padding: 16px 36px;
+      padding: 15px 34px;
       border-radius: 50px;
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       transition: all 0.35s ease;
     }
 
     .btn:hover {
       background: #b08d57;
-      color: #fff;
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(176, 141, 87, 0.3);
+      box-shadow: 0 12px 28px rgba(176, 141, 87, 0.28);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #1c1c1c;
+      border: 1.5px solid #1c1c1c;
+    }
+
+    .btn-outline:hover {
+      border-color: #b08d57;
+      color: #b08d57;
+      background: transparent;
+      box-shadow: none;
     }
 
     .hero-photo {
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       aspect-ratio: 3/4;
       background: linear-gradient(160deg, #e8e2d9, #f0ebe3);
       border-radius: 8px;
       overflow: hidden;
       margin-left: auto;
       position: relative;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.07);
       transition: transform 0.5s ease;
     }
 
@@ -241,23 +261,30 @@
       color: #a09080;
       font-size: 1rem;
       text-align: center;
-      padding: 20px;
     }
 
     /* ===== SECTIONS ===== */
     section {
-      padding: 120px 0;
+      padding: 110px 0;
     }
 
     .section-title {
-      font-size: 2.1rem;
+      font-size: 2rem;
       font-weight: 700;
-      margin-bottom: 60px;
+      margin-bottom: 18px;
       letter-spacing: -0.4px;
+      text-align: center;
     }
 
     .section-title span {
       color: #b08d57;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #6a6a6a;
+      margin-bottom: 55px;
+      font-size: 1.05rem;
     }
 
     /* ===== ABOUT ===== */
@@ -268,7 +295,7 @@
     .about-grid {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      gap: 70px;
+      gap: 65px;
       align-items: center;
     }
 
@@ -279,7 +306,7 @@
       border-radius: 8px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.06);
     }
 
     .about-photo .placeholder {
@@ -292,14 +319,14 @@
     }
 
     .about-text h3 {
-      font-size: 1.6rem;
-      margin-bottom: 20px;
+      font-size: 1.55rem;
+      margin-bottom: 18px;
       color: #b08d57;
     }
 
     .about-text p {
       color: #4a4a4a;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-size: 1.05rem;
       line-height: 1.7;
     }
@@ -307,32 +334,32 @@
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 42px;
+      gap: 14px;
+      margin-top: 38px;
     }
 
     .stat {
       text-align: center;
-      padding: 22px 12px;
+      padding: 20px 10px;
       background: #f4f1ec;
       border-radius: 10px;
       transition: all 0.35s ease;
     }
 
     .stat:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
     }
 
     .stat strong {
       display: block;
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       color: #b08d57;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .stat span {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: #6a6a6a;
     }
 
@@ -340,12 +367,12 @@
     .benefits-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 22px;
     }
 
     .benefit-card {
       background: #fff;
-      padding: 36px 32px;
+      padding: 32px 28px;
       border-radius: 12px;
       border: 1px solid #eae5dc;
       transition: all 0.4s ease;
@@ -353,20 +380,20 @@
 
     .benefit-card:hover {
       border-color: #b08d57;
-      transform: translateY(-6px);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.06);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
     }
 
     .benefit-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 12px;
+      font-size: 1.12rem;
+      margin-bottom: 10px;
       color: #b08d57;
     }
 
     .benefit-card p {
       color: #555;
-      font-size: 0.98rem;
-      line-height: 1.65;
+      font-size: 0.97rem;
+      line-height: 1.6;
     }
 
     /* ===== PRICES ===== */
@@ -376,77 +403,105 @@
 
     .prices-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
     }
 
     .price-card {
       background: #f4f1ec;
       border-radius: 14px;
-      padding: 44px 36px;
+      padding: 32px 22px 28px;
       border: 1px solid #eae5dc;
-      text-align: center;
+      text-align: left;
       position: relative;
-      transition: all 0.4s ease;
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
     }
 
     .price-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 20px 45px rgba(0,0,0,0.07);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.07);
     }
 
     .price-card.popular {
       border-color: #b08d57;
       background: #fff;
+      box-shadow: 0 10px 30px rgba(176, 141, 87, 0.12);
     }
 
     .price-card.popular::before {
-      content: "Рекомендуем";
+      content: "Выбор большинства";
       position: absolute;
-      top: -13px;
+      top: -11px;
       left: 50%;
       transform: translateX(-50%);
       background: #b08d57;
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 5px 18px;
+      padding: 4px 12px;
       border-radius: 20px;
+      white-space: nowrap;
       letter-spacing: 0.3px;
     }
 
     .price-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      font-weight: 600;
     }
 
     .price {
-      font-size: 2.5rem;
+      font-size: 1.7rem;
       font-weight: 700;
       color: #b08d57;
-      margin: 18px 0 26px;
+      margin: 10px 0 20px;
     }
 
     .price-card ul {
       list-style: none;
-      text-align: left;
-      margin-bottom: 34px;
+      margin-bottom: 24px;
+      flex-grow: 1;
     }
 
     .price-card li {
-      padding: 9px 0;
+      padding: 7px 0;
       color: #444;
-      font-size: 0.97rem;
+      font-size: 0.88rem;
       border-bottom: 1px solid #e8e2d9;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
     }
 
     .price-card li:last-child {
       border-bottom: none;
     }
 
+    .price-card li.muted {
+      color: #aaa;
+    }
+
+    .price-card li .dot {
+      color: #b08d57;
+      font-size: 0.7rem;
+      margin-top: 4px;
+    }
+
     .price-card .btn {
       width: 100%;
       text-align: center;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+    }
+
+    .price-card.popular .btn {
+      background: #b08d57;
+    }
+
+    .price-card.popular .btn:hover {
+      background: #9a7a4a;
     }
 
     /* ===== CONTACTS ===== */
@@ -457,15 +512,15 @@
     .contacts p {
       color: #5c5c5c;
       max-width: 480px;
-      margin: 0 auto 42px;
-      font-size: 1.1rem;
+      margin: 0 auto 40px;
+      font-size: 1.08rem;
       line-height: 1.7;
     }
 
     .contact-links {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -475,7 +530,7 @@
       gap: 8px;
       background: #1c1c1c;
       color: #fff;
-      padding: 16px 32px;
+      padding: 15px 30px;
       border-radius: 50px;
       font-weight: 500;
       transition: all 0.35s ease;
@@ -484,7 +539,7 @@
     .contact-links a:hover {
       background: #b08d57;
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(176, 141, 87, 0.3);
+      box-shadow: 0 12px 28px rgba(176, 141, 87, 0.28);
     }
 
     .contact-links a.secondary {
@@ -502,7 +557,7 @@
 
     /* ===== FOOTER ===== */
     footer {
-      padding: 36px 0;
+      padding: 32px 0;
       text-align: center;
       color: #8a8a8a;
       font-size: 0.9rem;
@@ -511,7 +566,13 @@
     }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 980px) {
+    @media (max-width: 1100px) {
+      .prices-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
       .sidebar {
         display: none;
       }
@@ -522,17 +583,22 @@
 
       .hero-grid,
       .about-grid,
-      .benefits-grid,
-      .prices-grid {
+      .benefits-grid {
         grid-template-columns: 1fr;
       }
 
+      .prices-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin: 0 auto;
+      }
+
       .hero-text h1 {
-        font-size: 2.6rem;
+        font-size: 2.5rem;
       }
 
       .hero-photo {
-        max-width: 340px;
+        max-width: 320px;
         margin: 0 auto;
       }
 
@@ -546,25 +612,21 @@
 
   <!-- Left Sidebar -->
   <aside class="sidebar">
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <nav class="sidebar-nav">
-      <a href="#about" class="active">Обо мне</a>
+      <a href="#about">Обо мне</a>
       <a href="#benefits">Что получаете</a>
       <a href="#prices">Тарифы</a>
       <a href="#contacts">Контакты</a>
     </nav>
 
     <div class="sidebar-social">
-      <!-- VK -->
       <a href="https://vk.com/prazdniksuper123" target="_blank" title="ВКонтакте">
         <svg viewBox="0 0 24 24"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.676-1.496c.685-.19 1.564 1.26 2.494 1.815.703.42 1.236.328 1.236.328l2.48-.034s1.296-.08.681-.99c-.05-.074-.358-.75-1.842-2.122-1.554-1.436-1.346-1.203.526-3.686.14-.15 3.292-4.605 3.292-4.605.1-.15.1-.15.1-.15z"/></svg>
       </a>
-      <!-- Telegram (placeholder) -->
-      <a href="https://t.me/" target="_blank" title="Telegram">
+      <a href="#" title="Telegram">
         <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.141.12.098.153.23.169.331.016.1.036.33.02.51z"/></svg>
-      </a>
-      <!-- Instagram (placeholder) -->
-      <a href="#" title="Instagram">
-        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
       </a>
     </div>
   </aside>
@@ -636,7 +698,7 @@
           </div>
           <div class="benefit-card animate delay-4">
             <h3>Бонусы при заказе</h3>
-            <p>При 5-часовой программе — выступление фокусника. При 6 часах — фокусник + один спецэффект на выбор.</p>
+            <p>Чем выше пакет — тем больше включено: фокусник, свет, спецэффекты. Всё работает как единый механизм.</p>
           </div>
         </div>
       </div>
@@ -646,35 +708,76 @@
     <section id="prices" class="prices">
       <div class="container">
         <h2 class="section-title animate">Тарифы</h2>
+        <p class="section-subtitle animate delay-1">Видно всё — и что вы получаете, поднимаясь выше</p>
+
         <div class="prices-grid">
+          <!-- Классика -->
           <div class="price-card animate delay-1">
-            <h3>5 часов</h3>
+            <h3>Классика</h3>
             <div class="price">60 000 ₽</div>
             <ul>
-              <li>Ведущая + диджей с аппаратурой</li>
-              <li>Музыкальная программа вечера</li>
-              <li>Монтаж и демонтаж оборудования</li>
-              <li><strong>Бонус:</strong> выступление фокусника</li>
+              <li><span class="dot">✦</span> Ведущая — 5 часов</li>
+              <li><span class="dot">✦</span> Диджей — 5 часов</li>
+              <li><span class="dot">✦</span> Звуковое оборудование</li>
+              <li><span class="dot">✦</span> Музыкальная партитура вечера</li>
+              <li><span class="dot">✦</span> Монтаж — демонтаж</li>
+              <li class="muted">— Профессиональный свет — в пакетах выше</li>
+              <li class="muted">— Фокусник — в пакетах выше</li>
+              <li class="muted">— Спецэффекты — в пакетах выше</li>
             </ul>
-            <a href="tel:+79298338488" class="btn">Позвонить</a>
+            <a href="tel:+79298338488" class="btn btn-outline">Узнать дату</a>
           </div>
 
-          <div class="price-card popular animate delay-2">
-            <h3>6 часов</h3>
-            <div class="price">70 000 ₽</div>
+          <!-- Классика+ -->
+          <div class="price-card animate delay-2">
+            <h3>Классика+</h3>
+            <div class="price">80 000 ₽</div>
             <ul>
-              <li>Ведущая + диджей с аппаратурой</li>
-              <li>Музыкальная программа вечера</li>
-              <li>Монтаж и демонтаж оборудования</li>
-              <li><strong>Бонус:</strong> выступление фокусника</li>
-              <li>+ один бонус на выбор:</li>
-              <li>— тяжёлый дым на первый танец</li>
-              <li>— вертушка из 6 холодных фонтанов</li>
-              <li>— эффект «Золушки»</li>
-              <li>— профессиональный свет</li>
-              <li>— интерьерная подсветка зала</li>
+              <li><span class="dot">✦</span> Ведущая — 6 часов</li>
+              <li><span class="dot">✦</span> Диджей — 6 часов</li>
+              <li><span class="dot">✦</span> Звуковое оборудование</li>
+              <li><span class="dot">✦</span> Музыкальная партитура вечера</li>
+              <li><span class="dot">✦</span> Монтаж — демонтаж</li>
+              <li><span class="dot">✦</span> <strong>Выступление фокусника — в подарок</strong></li>
+              <li class="muted">— Профессиональный свет — в пакетах выше</li>
+              <li class="muted">— Спецэффекты — в пакетах выше</li>
             </ul>
-            <a href="tel:+79298338488" class="btn">Позвонить</a>
+            <a href="tel:+79298338488" class="btn btn-outline">Узнать дату</a>
+          </div>
+
+          <!-- Праздник Супер! -->
+          <div class="price-card popular animate delay-3">
+            <h3>Праздник Супер!</h3>
+            <div class="price">100 000 ₽</div>
+            <ul>
+              <li><span class="dot">✦</span> Ведущая — 6 часов</li>
+              <li><span class="dot">✦</span> Диджей — 6 часов</li>
+              <li><span class="dot">✦</span> Звуковое оборудование</li>
+              <li><span class="dot">✦</span> Музыкальная партитура вечера</li>
+              <li><span class="dot">✦</span> Монтаж — демонтаж</li>
+              <li><span class="dot">✦</span> Профессиональный свет: 2 тотема</li>
+              <li><span class="dot">✦</span> <strong>Выступление фокусника — в подарок</strong></li>
+              <li class="muted">— Спецэффекты-финал — в Премиуме</li>
+            </ul>
+            <a href="tel:+79298338488" class="btn">Узнать дату</a>
+          </div>
+
+          <!-- Премиум -->
+          <div class="price-card animate delay-4">
+            <h3>Премиум</h3>
+            <div class="price">130 000 ₽</div>
+            <ul>
+              <li><span class="dot">✦</span> Ведущая — 6 часов</li>
+              <li><span class="dot">✦</span> Диджей — 6 часов</li>
+              <li><span class="dot">✦</span> Звуковое оборудование</li>
+              <li><span class="dot">✦</span> Музыкальная партитура вечера</li>
+              <li><span class="dot">✦</span> Монтаж — демонтаж</li>
+              <li><span class="dot">✦</span> Свет: 4 тотема</li>
+              <li><span class="dot">✦</span> Welcome-магия: встреча гостей</li>
+              <li><span class="dot">✦</span> Основное иллюзионное шоу</li>
+              <li><span class="dot">✦</span> <strong>Тяжёлый дым или «Золушка» — в подарок</strong></li>
+            </ul>
+            <a href="tel:+79298338488" class="btn btn-outline">Узнать дату</a>
           </div>
         </div>
       </div>
@@ -702,14 +805,23 @@
   </div>
 
   <script>
-    // Подсветка активного пункта меню
+    // Progress bar
+    const progressBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      progressBar.style.height = scrollPercent + '%';
+    });
+
+    // Active menu item
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.sidebar-nav a');
 
     window.addEventListener('scroll', () => {
       let current = '';
       sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
+        const sectionTop = section.offsetTop - 140;
         if (scrollY >= sectionTop) {
           current = section.getAttribute('id');
         }
@@ -723,7 +835,7 @@
       });
     });
 
-    // Анимация появления
+    // Animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
