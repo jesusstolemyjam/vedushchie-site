@@ -612,6 +612,74 @@
       background: var(--accent-hover);
     }
 
+    /* ===== REVIEWS ===== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .review-stars {
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .review-text {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      flex-grow: 1;
+      margin-bottom: 24px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--stat-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .review-meta {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
     /* ===== CONTACTS ===== */
     .contacts {
       text-align: center;
@@ -682,6 +750,10 @@
       .prices-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .reviews-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     @media (max-width: 900px) {
@@ -695,7 +767,8 @@
 
       .hero-grid,
       .about-grid,
-      .benefits-grid {
+      .benefits-grid,
+      .reviews-grid {
         grid-template-columns: 1fr;
       }
 
@@ -733,6 +806,7 @@
       <a href="#about">Обо мне</a>
       <a href="#benefits">Что получаете</a>
       <a href="#prices">Тарифы</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
     </nav>
 
@@ -901,6 +975,52 @@
       </div>
     </section>
 
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <h2 class="section-title animate">Отзывы <span>гостей</span></h2>
+        <p class="section-subtitle animate delay-1">Что говорят те, кто уже праздновал с нами</p>
+
+        <div class="reviews-grid">
+          <div class="review-card animate delay-1">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Марина провела нашу свадьбу так, что гости до сих пор вспоминают. Никакой пошлости, всё очень стильно и с юмором. Особенно запомнился первый танец с дымом — мурашки!</p>
+            <div class="review-author">
+              <div class="review-avatar">А</div>
+              <div>
+                <div class="review-name">Анна и Дмитрий</div>
+                <div class="review-meta">Свадьба · Краснодар</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card animate delay-2">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Заказывали на юбилей мамы. Марина держала зал весь вечер — и старшее поколение, и молодёжь были в восторге. Конкурсы живые, без принуждения. Очень рекомендуем!</p>
+            <div class="review-author">
+              <div class="review-avatar">Е</div>
+              <div>
+                <div class="review-name">Елена</div>
+                <div class="review-meta">Юбилей · 60 лет</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card animate delay-3">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">Корпоратив прошёл на ура. Марина и диджей работали как единый механизм. Свет, музыка, тайминг — всё идеально. Уже бронируем на следующий год.</p>
+            <div class="review-author">
+              <div class="review-avatar">И</div>
+              <div>
+                <div class="review-name">Игорь</div>
+                <div class="review-meta">Корпоратив · IT-компания</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contacts -->
     <section id="contacts" class="contacts">
       <div class="container">
@@ -927,7 +1047,6 @@
     const themeToggle = document.getElementById('themeToggle');
     const body = document.body;
 
-    // Load saved theme
     if (localStorage.getItem('theme') === 'dark') {
       body.classList.add('dark');
     }
